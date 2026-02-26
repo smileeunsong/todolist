@@ -12,14 +12,51 @@ function App() {
         value={inputText}
         onChange={(e) => setInputText(e.target.value)}
       ></input>
-      <p>{inputText}</p>
       <button
         onClick={() => {
-          setTodos([...todos, { id: '1', text: 'test', completed: false }]);
+          if (!inputText.trim()) return;
+
+          setTodos([
+            ...todos,
+            { id: crypto.randomUUID(), text: inputText, completed: false },
+          ]);
+          setInputText('');
         }}
       >
-        Test
+        Add
       </button>
+      <ul>
+        {todos.map((todo) => (
+          <li key={todo.id}>
+            <input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={() => {
+                setTodos(
+                  todos.map((t) =>
+                    t.id === todo.id ? { ...t, completed: !t.completed } : t,
+                  ),
+                );
+              }}
+            ></input>
+            <span
+              style={{
+                textDecoration: todo.completed ? 'line-through' : 'none',
+                color: todo.completed ? 'gray' : 'inherit',
+              }}
+            >
+              {todo.text}
+            </span>
+            <button
+              onClick={() => {
+                setTodos(todos.filter((t) => t.id !== todo.id));
+              }}
+            >
+              X
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
